@@ -1,0 +1,389 @@
+<!DOCTYPE html>  
+<html lang="el">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>NEOSTREAMS LIVE TV & NEWS</title>  
+  
+<link rel="manifest" href="manifest.json">
+  
+<style>  
+:root {  
+  --bg-color: #000000; 
+  --text-color: #ffffff;  
+  --channel-bg: #111111;  
+  --title-color: #e50914;  
+  --header-bg: #000000;  
+  --border-color: #e50914;
+  --blue-color: #0056b3;
+}  
+  
+body {  
+  margin: 0;  
+  background: var(--bg-color);  
+  color: var(--text-color);  
+  font-family: Arial, sans-serif;  
+  display: flex;  
+  flex-direction: column;  
+  min-height: 100vh;  
+}  
+  
+/* Header */  
+#header-container {  
+  position: fixed;  
+  top: 0;  
+  width: 100%;  
+  background: var(--header-bg);  
+  display: flex;  
+  flex-direction: column;  
+  align-items: center;  
+  padding: 10px 0;  
+  z-index: 1001;  
+  box-shadow: 0 2px 10px rgba(229,9,20,0.2);  
+}  
+  
+#top-main-title {  
+  font-size: 22px;  
+  color: var(--title-color);  
+  font-weight: bold;  
+  margin-bottom: 10px;  
+  text-transform: uppercase;  
+}  
+  
+.controls-row {  
+  display: flex;  
+  width: 90%;  
+  max-width: 500px;  
+  gap: 10px;  
+  margin-bottom: 10px;  
+}  
+  
+#searchInput {  
+  flex-grow: 1;  
+  padding: 8px 15px;  
+  border-radius: 20px;  
+  border: 2px solid var(--title-color);  
+  outline: none;  
+  background: var(--channel-bg);
+  color: var(--text-color);
+}  
+  
+.tabs-row {  
+  display: flex;  
+  width: 95%;  
+  max-width: 600px;  
+  gap: 5px;  
+}  
+  
+.tab-btn {  
+  background: #333;  
+  color: white;  
+  border: none;  
+  padding: 10px 5px;  
+  border-radius: 5px;  
+  font-weight: bold;  
+  cursor: pointer;  
+  flex: 1;  
+  text-transform: uppercase;  
+  font-size: 10px;  
+}  
+  
+.tab-btn.active { background: var(--title-color); }  
+  
+/* News Categories */
+.news-categories {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 5px 0 15px 0;
+  width: 100%;
+}
+
+.cat-btn {
+  background: var(--channel-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cat-btn.active-cat {
+  background: var(--title-color);
+  color: white;
+}
+
+.content-area {  
+  padding: 12px;  
+  display: flex;  
+  flex-direction: column;  
+  gap: 12px;  
+  margin-top: 160px;  
+  flex-grow: 1;  
+}  
+  
+#newsArea, #radioArea, #sportsArea { display: none; }  
+  
+.boxed-title {  
+  border: 2px solid var(--title-color);  
+  padding: 10px 20px;  
+  border-radius: 12px;  
+  text-align: center;  
+  font-size: 20px;  
+  font-weight: bold;  
+  color: var(--title-color);  
+  text-decoration: underline;  
+  text-underline-offset: 4px;  
+  margin: 5px auto 10px auto;  
+  max-width: 300px;  
+}
+
+.blue-title {
+  border: 2px solid var(--blue-color) !important;
+  color: var(--blue-color) !important;
+}
+  
+.channel {  
+  background: var(--channel-bg);  
+  border-radius: 12px;  
+  padding: 15px 20px;  
+  display: flex;  
+  justify-content: center; 
+  align-items: center;      
+  border: 2px solid var(--border-color);  
+  color: inherit;  
+  text-decoration: none;  
+  flex-direction: column;  
+  text-align: center;       
+  gap: 10px;               
+}  
+  
+.channel-main {  
+  width: 100%;  
+  display: flex;  
+  flex-direction: column;   
+  justify-content: center;  
+  align-items: center;      
+  gap: 10px;
+}  
+  
+.live-btn {  
+  background: var(--title-color);  
+  color: #fff;  
+  border: none;  
+  padding: 10px 30px;  
+  border-radius: 8px;  
+  font-weight: bold;  
+  cursor: pointer;  
+}
+
+.blue-btn {
+  background: var(--blue-color) !important;
+}
+  
+#tv-player-view {  
+  display: none;  
+  position: fixed;  
+  top: 0; left: 0; width: 100%; height: 100%;  
+  background: black;  
+  z-index: 2000;  
+}  
+  
+#tv-frame { width: 100%; height: 100%; border: none; }  
+  
+#back-to-list {  
+  position: absolute;  
+  bottom: 30px;  
+  left: 50%;  
+  transform: translateX(-50%);
+  background: var(--title-color);  
+  color: white;  
+  border: 2px solid white;  
+  padding: 12px 25px;  
+  border-radius: 50px;  
+  font-weight: bold;  
+  z-index: 2100;  
+  cursor: pointer;  
+  box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+  font-size: 16px;
+  text-transform: uppercase;
+}  
+  
+.footer-copyright {  
+  background: var(--title-color);  
+  color: white;  
+  text-align: center;  
+  padding: 15px;  
+  font-weight: bold;  
+  margin-top: auto; 
+  width: 100%;
+  box-sizing: border-box;
+}  
+
+#news-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.news-item {  
+  background: var(--channel-bg);  
+  border-radius: 12px;  
+  padding: 15px;  
+  display: flex;  
+  flex-direction: column;  
+  border: 2px solid var(--border-color);  
+  text-decoration: none;  
+  color: inherit;  
+}
+</style>  
+</head>  
+<body>  
+  
+<div id="main-ui" style="display: flex; flex-direction: column; min-height: 100vh;">  
+  <div id="header-container">  
+    <div id="top-main-title">NEOSTREAMS.GR</div>  
+    <div class="controls-row">  
+      <input type="text" id="searchInput" placeholder="Αναζήτηση..." onkeyup="search()">  
+    </div>  
+    <div class="tabs-row">  
+      <button id="tabCh" class="tab-btn active" onclick="showTab('channels')">ΚΑΝΑΛΙΑ</button>  
+      <button id="tabNews" class="tab-btn" onclick="showTab('news')">ΕΙΔΗΣΕΙΣ</button>  
+      <button id="tabRadio" class="tab-btn" onclick="showTab('radio')">ΡΑΔΙΟΦΩΝΟ</button>  
+      <button id="tabSports" class="tab-btn" onclick="showTab('sports')">ΑΘΛΗΤΙΚΑ</button>  
+    </div>  
+  </div>  
+  
+  <div id="channelArea" class="content-area">  
+    <div class="boxed-title">NEOSTREAMS TV</div>  
+    <div class="channel" data-name="ERT"><div class="channel-main"><span>ΕΡΤ [1, 2, 3]</span><button class="live-btn" onclick="window.open('https://www.ertflix.gr/#/channels')">LIVE</button></div></div>  
+    <div class="channel" data-name="MEGA"><div class="channel-main"><span>MEGA</span><button class="live-btn" onclick="watchLive('https://www.megatv.com/live')">LIVE</button></div></div>  
+    <div class="channel" data-name="ANT1"><div class="channel-main"><span>ANT1</span><button class="live-btn" onclick="watchLive('https://www.antenna.gr/live')">LIVE</button></div></div>  
+    <div class="channel" data-name="MAK TV"><div class="channel-main"><span>MAK TV</span><button class="live-btn" onclick="watchLive('https://www.antenna.gr/livemak')">LIVE</button></div></div>  
+    <div class="channel" data-name="ALPHA"><div class="channel-main"><span>ALPHA</span><button class="live-btn" onclick="window.open('https://www.alphatv.gr/live/')">LIVE</button></div></div>  
+    <div class="channel" data-name="SKAI"><div class="channel-main"><span>SKAI</span><button class="live-btn" onclick="watchLive('https://www.skaitv.gr/live')">LIVE</button></div></div>  
+    <div class="channel" data-name="STAR"><div class="channel-main"><span>STAR</span><button class="live-btn" onclick="watchLive('https://www.star.gr/tv/live-stream/')">LIVE</button></div></div>  
+    <div class="channel" data-name="OPEN"><div class="channel-main"><span>OPEN</span><button class="live-btn" onclick="watchLive('https://www.tvopen.gr/live/')">LIVE</button></div></div>  
+    <div class="footer-copyright">© COPYRIGHT 2026</div>  
+  </div>  
+  
+  <div id="newsArea" class="content-area">  
+    <div class="boxed-title">NEOSTREAMS NEWS</div>  
+    <div class="news-categories">
+      <button class="cat-btn active-cat" onclick="loadCategory('Ειδήσεις', this)">ΕΙΔΗΣΕΙΣ</button>
+      <button class="cat-btn" onclick="loadCategory('Ελλάδα', this)">ΕΛΛΑΔΑ</button>
+      <button class="cat-btn" onclick="loadCategory('Πολιτική', this)">ΠΟΛΙΤΙΚΗ</button>
+      <button class="cat-btn" onclick="loadCategory('Κόσμος', this)">ΚΟΣΜΟΣ</button>
+      <button class="cat-btn" onclick="loadCategory('Αθλητικά', this)">ΑΘΛΗΤΙΚΑ</button>
+      <button class="cat-btn" onclick="loadCategory('Ψυχαγωγία', this)">ΨΥΧΑΓΩΓΙΑ</button>
+      <button class="cat-btn" onclick="loadCategory('Ενημέρωση', this)">ΕΝΗΜΕΡΩΣΗ</button>
+    </div>
+    <div id="news-content"></div>  
+    <div class="footer-copyright">© COPYRIGHT 2026</div>  
+  </div>  
+  
+  <div id="radioArea" class="content-area">
+    <div class="boxed-title">NEOSTREAMS RADIO</div>
+    <div class="channel" style="padding:0; height:600px; overflow:hidden; border: 2px solid var(--border-color);">
+      <iframe src="https://www.live24.gr/" style="width:100%; height:100%; border:none; border-radius:12px;"></iframe>
+    </div>
+    <div class="footer-copyright">© COPYRIGHT 2026</div>
+  </div>  
+
+  <div id="sportsArea" class="content-area">
+    <div class="boxed-title">NEOSTREAMS SPORTS</div>
+    <div class="boxed-title" style="margin-top: 20px; font-size: 16px;">ΑΘΛΗΤΙΚΑ</div>
+    <div class="channel"><div class="channel-main"><span style="font-weight:bold;">SPORT 24</span><button class="live-btn" onclick="watchLive('https://www.sport24.gr/')">ΠΑΤΗΣΤΕ ΕΔΩ</button></div></div>
+    <div class="channel"><div class="channel-main"><span style="font-weight:bold;">GAZZETTA</span><button class="live-btn" onclick="watchLive('https://www.gazzetta.gr/')">ΠΑΤΗΣΤΕ ΕΔΩ</button></div></div>
+    <div class="channel"><div class="channel-main"><span style="font-weight:bold;">BWIN ΣΠΟΡ FM</span><button class="live-btn" onclick="watchLive('https://www.sport-fm.gr/')">ΠΑΤΗΣΤΕ ΕΔΩ</button></div></div>
+    <div class="channel"><div class="channel-main"><span style="font-weight:bold;">ΕΡΤ SPORTS</span><button class="live-btn" onclick="watchLive('https://www.ertsports.gr/')">ΠΑΤΗΣΤΕ ΕΔΩ</button></div></div>
+  
+    <div class="boxed-title blue-title" style="margin-top: 20px; font-size: 16px;">ΑΥΤΟΚΙΝΗΤΑ/ΜΗΧΑΝΕΣ</div>
+    <div class="channel" style="border-color: var(--blue-color);"><div class="channel-main"><span style="font-weight:bold;">TRACTION</span><button class="live-btn blue-btn" onclick="watchLive('https://traction.gr/')">ΠΑΤΗΣΤΕ ΕΔΩ</button></div></div>
+    <div class="channel" style="border-color: var(--blue-color);"><div class="channel-main"><span style="font-weight:bold;">NEWSAUTO</span><button class="live-btn blue-btn" onclick="watchLive('https://www.newsauto.gr/')">ΠΑΤΗΣΤΕ ΕΔΩ</button></div></div>
+    <div class="channel" style="border-color: var(--blue-color);"><div class="channel-main"><span style="font-weight:bold;">CAR AND MOTOR.GR</span><button class="live-btn blue-btn" onclick="window.open('https://www.carandmotor.gr/')">ΠΑΤΗΣΤΕ ΕΔΩ</button></div></div>
+    
+    <div class="footer-copyright">© COPYRIGHT 2026</div>
+  </div>
+</div>  
+  
+<div id="tv-player-view">  
+  <iframe id="tv-frame" allowfullscreen></iframe>  
+  <button id="back-to-list" onclick="closeLive()">ΠΙΣΩ ΣΤΗΝ ΑΡΧΙΚΗ</button>  
+</div>  
+  
+<script>  
+window.onpopstate = function(event) {
+  if (document.getElementById('tv-player-view').style.display === 'block') {
+    closeLive();
+  }
+};
+
+function showTab(tab) {  
+  document.getElementById('channelArea').style.display='none';  
+  document.getElementById('newsArea').style.display='none';  
+  document.getElementById('radioArea').style.display='none';  
+  document.getElementById('sportsArea').style.display='none';  
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  
+  if(tab==='channels'){  
+    document.getElementById('channelArea').style.display='flex';  
+    document.getElementById('tabCh').classList.add('active');  
+  } else if(tab==='news') {  
+    document.getElementById('newsArea').style.display='flex';  
+    document.getElementById('tabNews').classList.add('active');  
+    loadCategory('Ειδήσεις');  
+  } else if(tab==='radio') {  
+    document.getElementById('radioArea').style.display='flex';  
+    document.getElementById('tabRadio').classList.add('active');  
+  } else if(tab==='sports') {  
+    document.getElementById('sportsArea').style.display='flex';  
+    document.getElementById('tabSports').classList.add('active');  
+  }
+}  
+
+function watchLive(url) {  
+  history.pushState({view: 'player'}, '');
+  document.getElementById('main-ui').style.display = 'none';  
+  document.getElementById('tv-player-view').style.display = 'block';  
+  document.getElementById('tv-frame').src = url;  
+}  
+  
+function closeLive() {  
+  document.getElementById('tv-frame').src = '';  
+  document.getElementById('tv-player-view').style.display = 'none';  
+  document.getElementById('main-ui').style.display = 'flex';
+}
+
+function search() {  
+  let q = document.getElementById('searchInput').value.toLowerCase();  
+  document.querySelectorAll('.content-area:not(#newsArea) .channel').forEach(i => {  
+    i.style.display = i.innerText.toLowerCase().includes(q) ? "flex" : "none";  
+  });  
+}
+
+async function loadCategory(query, btnElement) {  
+  if(btnElement) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active-cat'));
+    btnElement.classList.add('active-cat');
+  }
+  document.getElementById('news-content').innerHTML = "<p style='text-align:center;'>Φόρτωση ειδήσεων...</p>";
+  const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=el&gl=GR&ceid=GR:el`;  
+  const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;  
+  try {  
+    const response = await fetch(apiUrl);  
+    const data = await response.json();  
+    let html = '';  
+    // Αύξηση σε 50 ειδήσεις
+    data.items.slice(0, 50).forEach(item => {  
+        html += `<a href="${item.link}" target="_blank" class="news-item"><span style="font-weight:bold;">${item.title}</span><small style="color:var(--title-color); margin-top:5px;">ΚΛΙΚ ΓΙΑ ΑΝΑΓΝΩΣΗ</small></a>`;  
+    });  
+    document.getElementById('news-content').innerHTML = html;  
+  } catch(e) { document.getElementById('news-content').innerHTML = "Σφάλμα."; }  
+}
+</script>  
+</body>  
+</html>
